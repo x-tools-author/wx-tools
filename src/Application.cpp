@@ -1,5 +1,5 @@
 ﻿/***************************************************************************************************
- * Copyright 2024-2025 x-tools-author(x-tools@outlook.com). All rights reserved.
+ * Copyright 2024-2026 x-tools-author(x-tools@outlook.com). All rights reserved.
  *
  * The file is encoded using "utf8 with bom", it is a part of wxTools project.
  *
@@ -15,10 +15,7 @@
 #include "Common/wxTools.h"
 #include "MainWindow.h"
 
-Application::~Application()
-{
-    DoShutdownLogging();
-}
+Application::~Application() {}
 
 bool Application::OnInit()
 {
@@ -32,7 +29,9 @@ bool Application::OnInit()
     SetVendorName("xTools");
     mg_log_set(MG_LL_NONE);
 
+#if !defined(WXT_USE_VS_CODE)
     DoInitLogging("wxTools");
+#endif
 
     wxString appPath = wxStandardPaths::Get().GetExecutablePath();
 #if defined(__WXOSX__)
@@ -66,5 +65,8 @@ bool Application::OnInit()
 
 int Application::OnExit()
 {
+#if !defined(WXT_USE_VS_CODE)
+    DoShutdownLogging();
+#endif
     return wxApp::OnExit();
 }
