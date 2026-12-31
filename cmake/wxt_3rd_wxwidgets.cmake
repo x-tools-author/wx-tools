@@ -5,7 +5,7 @@ if(MSVC AND WXT_TARGET_WIN_XP)
       CACHE STRING "wxWidgets version")
 else()
   set(wxWidgets_version
-      3.3.4
+      3.4.0
       CACHE STRING "wxWidgets version")
 endif()
 set(file_name "wxWidgets-${wxWidgets_version}")
