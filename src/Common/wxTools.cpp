@@ -23,43 +23,26 @@
 #include "iconv.h"
 #endif
 
-wxString wxtMsAppLocalDataPath(const wxString &dirName)
+wxString wxtAppLocalDataPath(const wxString &dirName)
 {
-    // The path is: C:\Users\<User>\AppData\Local\wxTools
-    wxString path = wxStandardPaths::Get().GetUserLocalDataDir();
-
-    // Remove "/wxTools" from path, now the path is: C:\Users\<User>\AppData\Local
-    path = path.BeforeLast(wxFileName::GetPathSeparator());
-
-    // Using Microsoft app path:
-    // C:\Users\<User>\AppData\Local\Packages\50263Qsaker2018.wxTools_83fbcck3baqe6\LocalState
-    const wxString appFlag = wxString("50263Qsaker2018.wxTools_83fbcck3baqe6");
-    path += wxString(wxFileName::GetPathSeparator()) + wxString("Packages");
-    path += wxString(wxFileName::GetPathSeparator()) + appFlag;
+    wxString path;
+#if WXT_PORTABLE_EDITION
+    // The application dir...
+    path = wxStandardPaths::Get().GetDataDir();
+#else
+    // C:\Users\<user>\AppData\Local\wxTools
+    path = wxStandardPaths::Get().GetUserLocalDataDir();
+#endif
 
     if (!dirName.IsEmpty()) {
         path += wxString(wxFileName::GetPathSeparator()) + dirName;
     }
 
-    /*
-    ├─AC
-    │  └─Temp
-    ├─AppData
-    ├─LocalCache
-    │  ├─Local
-    │  │  └─Microsoft
-    │  └─Roaming
-    │      └─Microsoft
-    │          └─Windows
-    │              └─Start Menu
-    │                  └─Programs
-    ├─LocalState
-    ├─RoamingState
-    ├─Settings
-    ├─SystemAppData
-    │  └─Helium
-    └─TempState
-    */
+#if defined(WIN32)
+    wxMkDir(path);
+#else
+    wxMkDir(path, 777);
+#endif
 
     return path;
 }
@@ -73,27 +56,19 @@ static void FailureWriter(const char *data, size_t size)
     }
 }
 
-std::string LogPath()
+wxString LogPath()
 {
-#if defined(__WINDOWS__) && !defined(WXT_PORTABLE_EDITION)
-    wxString path = wxtMsAppLocalDataPath();
-    path += wxString(wxFileName::GetPathSeparator()) + wxString("LocalState");
-    path += wxString(wxFileName::GetPathSeparator()) + wxString("log");
-#else
-    wxString path = GetSettingsPath();
-    path += wxFileName::GetPathSeparator();
-    path += wxString("..");
-    path += wxFileName::GetPathSeparator();
-    path += wxString("log");
-#endif
+    return wxtAppLocalDataPath(wxString("log"));
+}
 
-#if defined(WIN32)
-    wxMkDir(path);
-#else
-    wxMkDir(path, 777);
-#endif
+wxString GetSettingsPath()
+{
+    return wxtAppLocalDataPath(wxString("conf"));
+}
 
-    return path.ToStdString();
+wxString GetSettingsFileName()
+{
+    return GetSettingsPath() + wxFileName::GetPathSeparator() + "wxTools.json";
 }
 
 void DoInitLogging(const char *argv0)
@@ -105,7 +80,7 @@ void DoInitLogging(const char *argv0)
 
     fLB::FLAGS_logtostdout = false;
     fLB::FLAGS_logtostderr = false;
-    fLS::FLAGS_log_dir = LogPath();
+    fLS::FLAGS_log_dir = LogPath().ToStdString();
     fLI::FLAGS_logbufsecs = 0;
     fLU::FLAGS_max_log_size = 10;
     fLB::FLAGS_stop_logging_if_full_disk = true;
@@ -1216,43 +1191,6 @@ void SetComboBoxSectionByIntClientData(wxComboBox *comboBox, int clientDataValue
             break;
         }
     }
-}
-
-wxString GetSettingsPath()
-{
-#if defined(__WINDOWS__)
-#if defined(WXT_PORTABLE_EDITION)
-    wxString path = wxGetCwd() + wxFileName::GetPathSeparator() + wxString("conf");
-#else
-    wxString path = wxtMsAppLocalDataPath();
-    path += wxString(wxFileName::GetPathSeparator()) + wxString("Settings");
-    path += wxString(wxFileName::GetPathSeparator()) + wxString("conf");
-#endif
-#endif
-
-#if defined(__LINUX__)
-    wxString path = wxStandardPaths::Get().GetUserDataDir();
-#endif
-
-#if defined(__APPLE__)
-    wxString path = wxStandardPaths::Get().GetUserDataDir();
-#endif
-
-    // Make full dir...
-    if (!wxDirExists(path)) {
-#if defined(WIN32)
-        wxMkDir(path);
-#else
-        wxMkDir(path, 777);
-#endif
-    }
-
-    return path;
-}
-
-wxString GetSettingsFileName()
-{
-    return GetSettingsPath() + wxFileName::GetPathSeparator() + "wxTools.json";
 }
 
 std::string DoEncodeFlag(const std::string &ip, uint16_t port)

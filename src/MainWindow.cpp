@@ -52,6 +52,20 @@ MainWindow::MainWindow()
     I20250219 13:13:10.775734 139801817956736 MainWindow.cpp:37] GetGlobalFileName()/etc/wxTools.conf
     I20250219 13:13:10.775746 139801817956736 MainWindow.cpp:38] GetLocalFileName()/home/user/.wxTools
     I20250219 13:13:10.775746 139801817956736 MainWindow.cpp:38] wxGetCwd():/home/user/Project/wx-tools/build/Desktop_Qt_6_8_2-Debug/assets/wxTools
+    [Windows]
+    I20261231 16:30:49.730293 14460 Application.cpp:54] The I18N directory is:D:\512\Qt\xApps\wxWidgets\wxTools\build\Visual Studio Community 2026 Release - amd64\Release\assets\wxTools\i18n
+    I20261231 16:30:49.732992 14460 Application.cpp:55] Settings file is:D:\512\Qt\xApps\wxWidgets\wxTools\build\Visual Studio Community 2026 Release - amd64\Release\assets\wxTools\conf\wxTools.json
+    I20261231 16:30:49.742868 14460 MainWindow.cpp:56] GetExecutablePath():D:\512\Qt\xApps\wxWidgets\wxTools\build\Visual Studio Community 2026 Release - amd64\Release\assets\wxTools\wxTools.exe
+    I20261231 16:30:49.745685 14460 MainWindow.cpp:57] GetConfigDir():C:\ProgramData\wxTools
+    I20261231 16:30:49.747074 14460 MainWindow.cpp:58] GetUserConfigDir():C:\Users\user\AppData\Roaming
+    I20261231 16:30:49.748468 14460 MainWindow.cpp:59] GetDataDir():D:\512\Qt\xApps\wxWidgets\wxTools\build\Visual Studio Community 2026 Release - amd64\Release\assets\wxTools
+    I20261231 16:30:49.751259 14460 MainWindow.cpp:60] GetUserDataDir():C:\Users\user\AppData\Roaming\wxTools
+    I20261231 16:30:49.752966 14460 MainWindow.cpp:61] GetUserLocalDataDir():C:\Users\user\AppData\Local\wxTools
+    I20261231 16:30:49.754993 14460 MainWindow.cpp:62] GetPluginsDir():D:\512\Qt\xApps\wxWidgets\wxTools\build\Visual Studio Community 2026 Release - amd64\Release\assets\wxTools
+    I20261231 16:30:49.757841 14460 MainWindow.cpp:63] MakeConfigFileName():wxTools.ini
+    I20261231 16:30:49.759135 14460 MainWindow.cpp:64] wxFileConfig::GetGlobalFileName():C:\ProgramData\wxTools\wxTools.ini
+    I20261231 16:30:49.761117 14460 MainWindow.cpp:65] wxFileConfig::GetLocalFileName():C:\Users\user\AppData\Roaming\wxTools.ini
+    I20261231 16:30:49.763053 14460 MainWindow.cpp:67] wxGetCwd():D:\512\Qt\xApps\wxWidgets\wxTools\build\Visual Studio Community 2026 Release - amd64\Release\assets\wxTools
 #endif
     wxtInfo() << "GetExecutablePath():" << wxStandardPaths::Get().GetExecutablePath();
     wxtInfo() << "GetConfigDir():" << wxStandardPaths::Get().GetConfigDir();

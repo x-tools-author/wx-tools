@@ -27,7 +27,7 @@ END_EVENT_TABLE()
 
 wxString GetMsStoreLuaDir()
 {
-    wxString dir = wxtMsAppLocalDataPath("LocalState");
+    wxString dir = wxtAppLocalDataPath("LocalState");
 #if 0
     dir += wxString(wxFileName::GetPathSeparator()) + wxString("scripts");
     dir += wxString(wxFileName::GetPathSeparator()) + wxString("lua");

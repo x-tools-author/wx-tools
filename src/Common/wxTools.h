@@ -28,7 +28,7 @@
 #define wxtPathSeparator wxFileName::GetPathSeparator()
 #define wxtDataDir wxStandardPaths::Get().GetDataDir()
 
-wxString wxtMsAppLocalDataPath(const wxString &dirName = wxEmptyString);
+wxString wxtAppLocalDataPath(const wxString &dirName = wxEmptyString);
 std::string GetBinString(uint8_t value);
 std::string GetOctString(uint8_t value);
 std::string GetDecString(uint8_t value);
@@ -49,7 +49,9 @@ struct wxtDataItem
 #define wxtInfo() LOG(INFO)
 #define wxtWarning() LOG(WARNING)
 #define wxtError() LOG(ERROR)
-std::string LogPath();
+wxString LogPath();
+wxString GetSettingsPath();
+wxString GetSettingsFileName();
 void DoInitLogging(const char *argv0);
 void DoShutdownLogging();
 
@@ -168,8 +170,6 @@ wxString GetEscapeString(const std::string &txt, int type);
 wxFileConfig *GetSettingsConfig();
 
 void SetComboBoxSectionByIntClientData(wxComboBox *comboBox, int clientDataValue);
-wxString GetSettingsPath();
-wxString GetSettingsFileName();
 std::string DoEncodeFlag(const std::string &ip, uint16_t port);
 std::pair<std::string, uint16_t> DoDecodeFlag(const std::string &flag);
 wxString GetIconPath(const wxString &iconName);
